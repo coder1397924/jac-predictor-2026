@@ -1,81 +1,147 @@
-# JAC Delhi 2026 Cutoff Predictor with AI Counselor
+# JAC Delhi 2026 — Cutoff Prediction Engine
 
-![Node](https://img.shields.io/badge/node-%3E%3D16.0.0-brightgreen.svg)
-![React](https://img.shields.io/badge/react-18%2B-61DAFB.svg)
-![TypeScript](https://img.shields.io/badge/typescript-5%2B-3178C6.svg)
-![JAC Delhi 2026 Prediction Engine](https://img.shields.io/badge/JAC%20Delhi-2026%20Predictions-cyan)
+An interactive JAC Delhi admission prediction platform that helps JEE Main aspirants explore college and branch possibilities using historical cutoff trends, official admission data and an AI-powered counselor.
 
-> 🎯 **Real-time JAC Delhi admission predictions** powered by historical data analysis and AI-assisted counseling. Get accurate cutoff forecasts for DTU, NSUT, IIIT-D, and IGDTUW across all categories.
+[**🌐 Live Application →**](https://jac-predictor-2026.vercel.app/)
+<!-- Add your actual application screenshots in the assets folder -->
 
-### 🌐 Live Production Application
-The web app is deployed and live at:  
-👉 **[https://jac-predictor-2026.vercel.app/](https://jac-predictor-2026.vercel.app/)**
+<p align="center">   <img src="docs/images/dashboard.png" alt="JAC Delhi Predictor Dashboard" width="100%" > </p>
+
+<p align="center">  <img src="docs/images/predictions.png" alt="JAC Delhi Cutoff Predictions" width="49%" >   <img src="docs/images/trends.png" alt="Historical Cutoff Trends" width="49%" > </p>
 
 ---
 
-## 📖 About This Website
+## Overview
 
-The **JAC Delhi 2026 Cutoff Predictor** is a comprehensive, open-source educational tool designed specifically for JEE Main aspirants participating in the Joint Admission Counseling (JAC) for Delhi-based engineering institutions. 
+Choosing the right college and engineering branch through JAC Delhi counselling can be challenging. This project aims to make that process easier by bringing historical cutoff information, admission-round predictions and AI-assisted guidance into one interactive platform.
 
-Navigating college admissions can be incredibly stressful, especially with volatile cutoff ranks. This website bridges the gap between raw data and actionable advice. By combining 5 years of historical cutoff data (2021-2025) with the official 2026 Round 1 actuals, it provides students with realistic admission probabilities. Furthermore, the integrated **Gemini AI Counselor** acts as a personal guide, answering specific queries, explaining cutoff trends, and suggesting the safest branches based on a student's unique rank and category.
+The prediction engine combines historical cutoff trends with available official 2026 admission data to estimate how closing ranks may move across subsequent counselling rounds.
 
-### 🛠️ Tech Stack
-- **Frontend:** React 18, TypeScript, Tailwind CSS, Recharts (for data visualization), Lucide React (Icons).
-- **Backend/AI:** Express.js, Node.js, Google Gemini 2.5 Flash API.
-- **Build & Tooling:** Vite, ESLint, Prettier.
-- **Deployment Platform:** Google Cloud Run (Asia-Southeast1 region).
+The platform covers:
 
----
+- Delhi Technological University (DTU)
+- Netaji Subhas University of Technology (NSUT)
+- Indraprastha Institute of Information Technology Delhi (IIIT-Delhi)
+- Indira Gandhi Delhi Technical University for Women (IGDTUW)
 
-## ⚙️ How It Works (Under the Hood)
+**Current data scope:** 2026 admission cycle. This repository will be updated when the next admission cycle's official cutoff data becomes available.
 
-This platform operates on two main engines:
+## Features
 
-### 1. The Prediction Engine (Data Modeling)
-Instead of just showing past data, our algorithm dynamically calculates expected cutoffs for the upcoming rounds (R2 → R5 → Upgradation).
-* **Baseline Data:** Uses official 2026 Round 1 actual cutoffs as the anchor.
-* **Non-Linear Extrapolation:** Applies historical slide rates (how much ranks drop between rounds) specific to each category. For example, EWS categories historically slide differently than General or OBC categories.
-* **Dual Scenarios:** Calculates a **"Worst Case"** (conservative estimate assuming high seat retention) and a **"True Outcome"** (optimistic estimate factoring in natural seat vacancies and withdrawals).
-* **Regional Adjustments:** Applies strict mathematical modifiers for Outside Delhi (OS) candidates vs. Delhi Residents (HS) due to differing seat availability.
+| Feature                | Description                                                               |
+| ---------------------- | ------------------------------------------------------------------------- |
+| Rank-based predictions | Explore possible college and branch options using your JEE Main CRL rank. |
+| Category filters       | Filter results by applicable admission categories.                        |
+| Delhi / Outside Delhi  | Explore Home State and Outside Delhi admission cutoffs.                   |
+| Gender filters         | Switch between Gender Neutral and Female-only options where applicable.   |
+| Historical trends      | Explore five years of cutoff movement (2021–2025).                        |
+| AI JAC Counselor       | Ask admission-related questions with context from the prediction data.    |
+| Driving insights       | Explore factors that may influence admission-round movements.             |
+| Interactive dashboard  | View predictions, historical charts and insights in one interface.        |
 
-### 2. The AI Counselor Engine
-* **Context Injection:** When you chat with the AI, the backend sends your current category, entered rank, and the complete, real-time prediction database for your specific demographic to the Gemini API.
-* **Prompt Engineering:** The AI is instructed via system prompts to act as an expert JAC Delhi counselor. It doesn't guess; it reads the calculated data table we provide it in the background to give you tier-by-tier branch breakdowns.
-* **Conversational Memory:** It remembers the last few messages of your conversation to maintain context (e.g., if you ask "What about NSUT?" after talking about DTU).
+## How the Prediction Engine Works
 
----
+The prediction engine uses historical admission patterns and available official cutoff data as its foundation.
 
-## 🌟 Key Features
+Its main components include:
 
-- **12 Admission Categories Supported:** General, EWS, OBC × Delhi/Outside Delhi × Gender Neutral/Female-only.
-- **53 Engineering Branches:** Complete coverage of DTU, NSUT, IIIT-D, and IGDTUW.
-- **Interactive 5-Year Trend Charts:** Visualize how cutoffs for specific branches have moved since 2021.
-- **AI Chatbot:** Real-time, data-grounded advice for your specific rank.
-- **Mobile-First Design:** Fully responsive dark-themed dashboard.
+1. **Historical analysis:** Examines previous years' closing ranks and movement between counselling rounds.
+2. **Round-based estimation:** Uses historical movement patterns to estimate subsequent-round closing ranks.
+3. **Category-specific calculations:** Accounts for differences in category, gender and Delhi-region eligibility.
+4. **Prediction scenarios:** Presents different possible outcomes rather than treating an estimate as a guaranteed admission result.
 
----
+> **Important:** Predictions are estimates, not official counselling results or admission guarantees. Actual cutoffs depend on seat availability, candidate preferences, withdrawals and counselling decisions.
 
-## 🚀 How to Run & Local Setup (Installation)
+## AI JAC Counselor
 
-Follow these steps to get a local copy up and running on your machine.
+The integrated AI counselor provides conversational assistance for admission-related queries.
+
+It uses the candidate's selected admission context and prediction information to help explain possible college and branch options.
+
+The AI counselor is intended as an additional guidance tool. Candidates should always verify important admission decisions against official JAC Delhi notices and counselling information.
+
+## Technology Stack
+
+| Layer          | Technologies                    |
+| -------------- | ------------------------------- |
+| Frontend       | React, TypeScript, Tailwind CSS |
+| Charts & UI    | Recharts, Lucide React          |
+| Backend        | Node.js, Express.js             |
+| AI Integration | Google Gemini API               |
+| Build Tools    | Vite, TypeScript, ESLint        |
+
+## Getting Started
 
 ### Prerequisites
-- Node.js (Version 16.0.0 or higher)
-- npm or yarn installed
-- A free Google Gemini API key (Get it from [Google AI Studio](https://aistudio.google.com/))
 
-### Step-by-Step Installation
+- Node.js and npm
+- Google Gemini API key (for AI Counselor functionality)
 
-1. **Clone the repository**
+### Installation
+
+**1. Clone the repository**
+
 ```bash
-git clone [https://github.com/kavyaGupta747/JAC-Delhi-cutoff-predictor-2026-with-AI.git](https://github.com/kavyaGupta747/JAC-Delhi-cutoff-predictor-2026-with-AI.git)
-cd JAC-Delhi-cutoff-predictor-2026-with-AI
+git clone https://github.com/coder1397924/jac-predictor-2026.git
+cd jac-predictor-2026
 ```
-### 🕒 Latest Updates (July 2026)
-- **v3.0.0 (July 2026):** Integrated official Round 3 cutoff data for DTU, NSUT and IGDTUW.
-Updated prediction engine logic to account for Round 3 closing trends.
-Enhanced UI labels to display the latest Round 3 actuals.
-- **v2.0.0 (July 2026):** Integrated Official Round 2 Cutoff Data for all participating institutes (DTU, NSUT, IIIT-D, and IGDTUW).
-Refined prediction engine logic to account for actual Round 2 closing ranks.
-Updated UI labels to clearly distinguish between "Predicted" and "Actual" cutoff status.
-- **v1.0.0 (June 2026):** Initial launch with historical data (2021-2025) and Round 1 integration.
+
+**2. Install dependencies**
+
+```bash
+npm install
+```
+
+**3. Configure environment variables**
+
+Create a `.env` file in the project root and configure the required values:
+
+```env
+GEMINI_API_KEY=your_gemini_api_key
+APP_URL=http://localhost:3000
+```
+
+Keep your API key private. Never commit your `.env` file or expose secret keys in frontend code.
+
+**4. Start the development server**
+
+```bash
+npm run dev
+```
+
+Open the local URL printed in your terminal.
+
+### Available Scripts
+
+| Command         | Purpose                      |
+| --------------- | ---------------------------- |
+| `npm run dev`   | Start the development server |
+| `npm run build` | Build the application        |
+| `npm run start` | Start the production server  |
+| `npm run lint`  | Run TypeScript checks        |
+
+## Data & Disclaimer
+
+This project is an independent educational tool and is not affiliated with JAC Delhi, DTU, NSUT, IIIT-Delhi or IGDTUW.
+
+Cutoff information and admission-related decisions should be checked against official sources.
+
+Predictions are generated from historical patterns and available data. They should not be interpreted as guaranteed admission outcomes.
+
+## Project Status
+
+**Current release:** JAC Delhi 2026
+
+The existing application focuses on the 2026 admission cycle. Future updates will incorporate the next admission cycle's official data and corresponding prediction improvements.
+
+## Author
+
+**Alok Kumar**
+
+GitHub: [@coder1397924](https://github.com/coder1397924)
+
+---
+
+\<p align="center">
+&#x20; Built to make JAC Delhi admission research more accessible.
+\</p>
